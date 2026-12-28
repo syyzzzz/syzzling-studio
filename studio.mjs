@@ -181,3 +181,17 @@ function save(isPlan) {
 el("save").onclick = safe(() => save(true));
 el("export").onclick = safe(() => save(false));
 draw();
+
+if (new URLSearchParams(location.search).get("demo") === "director") {
+  plan = { duration: 30, ...{
+  "pose": "hip-waist",
+  "sections": [
+    { "time": 0, "label": "Solo entrance" },
+    { "time": 8, "label": "Group reveal" },
+    { "time": 18, "label": "Return to center" },
+    { "time": 26, "label": "Hold the pose" }
+  ]
+} };
+  el("status").textContent = "Hand-written Vocal Director demo. Select any section to preview its timing.";
+  draw();
+}

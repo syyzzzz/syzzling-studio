@@ -1,6 +1,10 @@
 # Syzzling Studio
 
-A browser cue editor for multi-voice CHIMERA performances. Scrub through a silent stage plan, name sections, and choose when the performers hold their final pose. Files stay on your device.
+[Open Studio](https://syyzzzz.github.io/syzzling-studio/) · [Download the Codex skill](https://syyzzzz.github.io/syzzling-studio/syzzling-studio.zip)
+
+Choose a single-line MIDI track to prepare melody.json with neutral syllables and tempo-aware durations. Use an original recording to place markers and export plan.json. Files are processed locally. MIDI parsing uses @tonejs/midi and dependencies under [these licenses](vendor/NOTICE.txt). The agent skill renders WAV and telemetry locally inside [the CHIMERA fork](https://github.com/syyzzzz/chimera-vocal-synth).
+
+The advanced tool is a browser cue editor for multi-voice CHIMERA performances. Scrub through a silent stage plan, name sections, and choose when the performers hold their final pose. Files stay on your device.
 
 ![Studio with a 30-second Director plan](studio.png)
 
@@ -8,7 +12,7 @@ A browser cue editor for multi-voice CHIMERA performances. Scrub through a silen
 
 Run `python3 -m http.server 8000 --bind 127.0.0.1` here and open http://127.0.0.1:8000. No build or API key required. For a free static deployment, serve the root of main with GitHub Pages.
 
-1. Preview the sample or import a plan from grok-vocal-director. A plan contains duration in seconds, an ordered sections array of time and label pairs with an optional pre-roll, and a closeup or hip-waist pose.
+1. Choose **Edit stage cues**. Preview the sample or import a plan from grok-vocal-director. A plan contains duration in seconds, an ordered sections array of time and label pairs with an optional pre-roll, and a closeup or hip-waist pose.
 2. Set the duration to match your own recording. Keep the last cue early enough for all performers. The player staggers leads by 0.45 seconds each.
 3. Save a plan to resume editing. Export a patch for just the two player fields, or import an existing show.json as a merge target. The editor replaces sections and endingFairy on export. Choose **Replace timeline with show cues** to edit existing sections. Check the estimated duration against your recording. The editor does not inspect media lengths.
 4. Use the exported show.json in a copy of your local show directory with the Syzzling CHIMERA fork. The standalone editor does not render vocals or load audio.
