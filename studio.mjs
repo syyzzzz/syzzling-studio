@@ -22,7 +22,8 @@ function seek(t) {
   const s = plan.sections.filter((c) => c.time <= t).at(-1);
   el("clock").textContent = t.toFixed(2) + " / " + plan.duration + " s";
   el("active").textContent =
-    s.label + (s === plan.sections.at(-1) ? " · " + plan.pose : "");
+    (s?.label ?? "Pre-roll") +
+    (s === plan.sections.at(-1) ? " · " + plan.pose : "");
 }
 function refresh() {
   stop();
@@ -35,6 +36,11 @@ function refresh() {
     return;
   }
   el("slider").max = plan.duration;
+  if (plan.sections[0].time > 0) {
+    const space = document.createElement("span");
+    space.style.flex = plan.sections[0].time + " 1 0";
+    el("track").append(space);
+  }
   plan.sections.forEach((s, i) => {
     const b = document.createElement("button");
     b.textContent = "  " + s.label;
@@ -131,6 +137,8 @@ el("file").onchange = safe(async () => {
     data.voices.length
   ) {
     show = data;
+    el("existing").hidden =
+      !Array.isArray(show.sections) || !show.sections.length;
     el("export").textContent = "Export show.json";
     el("status").textContent =
       "Show loaded. Export replaces sections and endingFairy. Keep your original.";
@@ -140,6 +148,23 @@ el("file").onchange = safe(async () => {
     plan = { duration: data.duration, pose: data.pose, sections };
     draw();
   }
+});
+el("existing").onclick = safe(() => {
+  const sections = structuredClone(show.sections);
+  const start = show.endingFairy?.start ?? sections.at(-1).time;
+  if (start < sections.at(-1).time)
+    throw Error(
+      "This ending precedes the last section. Keep the original show.",
+    );
+  if (start > sections.at(-1).time)
+    sections.push({ time: start, label: "Final pose" });
+  const duration = Math.ceil(start + 0.45 * (show.voices.length - 1) + 4);
+  const pose = show.endingFairy?.pose ?? "closeup";
+  const checked = compile({ duration, sections, pose });
+  plan = { duration, sections: checked.sections, pose };
+  el("status").textContent =
+    "Show cues loaded. Duration estimated from last cue. Set the recording length before exporting.";
+  draw();
 });
 function save(isPlan) {
   const patch = compile(plan, show),

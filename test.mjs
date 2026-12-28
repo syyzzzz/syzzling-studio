@@ -28,3 +28,7 @@ test("reject malformed cues", () => {
     );
   assert.throws(() => compile({ ...plan, pose: "unknown" }));
 });
+test("preserve fractional pre-roll from an existing show", () => {
+  const sections = [{ time: 0.75, label: "Entrance" }, plan.sections[1]];
+  assert.deepEqual(compile({ ...plan, sections }).sections, sections);
+});

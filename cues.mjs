@@ -15,7 +15,7 @@ export function compile(plan, show = {}) {
   const cleaned = sections.map(({ time, label }, i) => {
     if (
       !Number.isFinite(time) ||
-      (i === 0 ? time !== 0 : time <= sections[i - 1].time) ||
+      (i === 0 ? time < 0 : time <= sections[i - 1].time) ||
       time >= duration ||
       typeof label !== "string" ||
       !label.trim() ||
@@ -24,7 +24,7 @@ export function compile(plan, show = {}) {
       throw Error(
         "Check cue " +
           (i + 1) +
-          ". Start at 0, then increase times within duration. Name each cue.",
+          ". Use increasing nonnegative times within duration. Name each cue.",
       );
     return { time, label: label.trim() };
   });
