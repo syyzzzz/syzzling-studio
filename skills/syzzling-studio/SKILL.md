@@ -1,11 +1,17 @@
 ---
 name: syzzling-studio
-description: Prepare, direct, test or package Syzzling performances using the CHIMERA performance fork, Syzzling Studio cue editor or Grok Vocal Director. Use for stage cues, Korean display alignment, layer timing and release review. Skip unrelated music and generic portfolio tasks.
+description: Render Studio melody.json to WAV and telemetry, prepare, direct, test or package Syzzling performances using the CHIMERA performance fork, Syzzling Studio cue editor or Grok Vocal Director. Use for stage cues, Korean display alignment, layer timing and release review. Skip unrelated music and generic portfolio tasks.
 ---
 
 # Syzzling performance workflow
 
 Locate the three repos by name. Read the active checkout’s instructions and inspect its status. Distinguish the production checkout with private songs from the publishable fork. Check for sections and endingFairy in src/ui/components/DuetPage.tsx. Preserve the existing mix, voice assignments and timing unless requested.
+
+## Render a score
+- For a Studio melody.json, only the CHIMERA checkout is needed. Use the syzzling branch at https://github.com/syyzzzz/chimera-vocal-synth and run from the repository root. Inspect the score and confirm a fresh output directory outside tracked source.
+- Run `python3 <skill-directory>/scripts/render.py <path-to-melody.json> out/take-01 --voice female` with the requested voice. Supported values are female, male and child. Rust and Cargo are required unless CHIMERA_BIN points to a trusted local build. Report the paths, duration and validation result. If a previous take exists choose a new number. Do not overwrite it.
+- Studio uses 60 BPM so each duration is in seconds. Do not replace this with the source tempo. Pitch zero denotes a rest. Keep one syllable per sounding note. Confirm any user-provided text is aligned before changing the neutral la syllables.
+- A recording produces a timing plan only. For a plan without an existing show, stop at the validated plan and explain what media is needed.
 
 ## Prepare and direct
 
