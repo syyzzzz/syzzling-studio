@@ -16,7 +16,7 @@
 <div id="wavebox" hidden><canvas width="1500" height="210" id="wave" aria-label="Recording waveform"></canvas><audio controls id="player"></audio><div class="row"><button id="mark">+ Mark section</button><small>Click a marker to remove it</small></div><p id="marks"></p><button id="plan">Download plan.json ↓</button></div></div>
 <div id="msg" role="status"></div>
 </section>
-<article><small>03 / LOCAL AGENT</small><h2>Render with CHIMERA</h2><p>Download the Codex skill and unzip its folder into <code>~/.codex/skills/</code>. Open a new session in the CHIMERA fork and point the agent to your exported file.</p><a href="syzzling-studio.zip" download class="button">Download agent skill ↓</a> &nbsp; <a href="skills/syzzling-studio/SKILL.md">Read instructions</a>
+<article><small>03 / LOCAL AGENT</small><h2>Render with CHIMERA</h2><p>Download the Codex skill and unzip its folder into <code>~/.codex/skills/</code>. Open a new session in the CHIMERA fork and point the agent to your exported file.</p><a href="syzzling-studio.zip" download class="button">Download agent skill ↓</a> &nbsp; <a href="https://github.com/syyzzzz/syzzling-studio/blob/main/skills/syzzling-studio/SKILL.md">Read instructions</a>
 <pre id="prompt">$syzzling-studio Render my melody.json with CHIMERA. Check the WAV and telemetry.</pre>
 <details><summary>Render a MIDI score manually</summary><p>In the fork with Rust installed, place melody.json in the project root. The first build can take several minutes.</p><pre>mkdir -p out
 cargo run --release -p chimera-cli -- render notes melody.json out/voice female --tele out/voice.tele</pre></details></article>
