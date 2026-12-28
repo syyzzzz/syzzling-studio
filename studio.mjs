@@ -195,3 +195,17 @@ if (new URLSearchParams(location.search).get("demo") === "director") {
   el("status").textContent = "Hand-written Vocal Director demo. Select any section to preview its timing.";
   draw();
 }
+
+window.addEventListener('message', e=>{
+ if(e.origin!==location.origin || e.source!==parent || parent===window)return
+ if(e.data?.type==='pause')stop()
+ if(e.data?.type==='stage-plan')safe(()=>{
+   const data=e.data.plan
+   const {sections}=compile(data)
+   stop()
+   plan={duration:data.duration, pose:data.pose, sections}
+   draw()
+   seek(0)
+   el('status').textContent='Performance Agent · imported'
+ })()
+})
