@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>Syzzling Studio • Cue editor</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      max-width: 1050px;
+      padding: 4vw;
+      background: #101317;
+      color: #f8f3e9;
+      font: 16px system-ui;
+    }
+    header,
+    nav,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    header,
+    b,
+    a {
+      color: #aff1cc;
+    }
+    header,
+    small,
+    output {
+      font: 14px monospace;
+      letter-spacing: 0.06em;
+    }
+    h1 {
+      font-size: clamp(40px, 7vw, 80px);
+      letter-spacing: -0.065em;
+      margin: 36px 0 10px;
+    }
+    p {
+      color: #b7bac3;
+      line-height: 1.6;
+    }
+    article {
+      border: 1px solid #384049;
+      padding: 24px;
+      border-radius: 20px;
+      background: #191e24;
+      margin: 24px 0;
+    }
+    input,
+    button,
+    select {
+      border: 1px solid #495158;
+      border-radius: 8px;
+      padding: 10px;
+      background: #242b33;
+      color: inherit;
+      font: inherit;
+      max-width: 100%;
+    }
+    button,
+    select {
+      cursor: pointer;
+    }
+    button:hover {
+      border-color: #aff1cc;
+    }
+    button.primary {
+      background: #aff1cc;
+      color: #101317;
+      font-weight: bold;
+    }
+    #track {
+      display: flex;
+      height: 82px;
+      margin: 24px 0 4px;
+      gap: 3px;
+    }
+    #track button {
+      min-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      text-align: left;
+      padding: 0;
+      border: 0;
+      background: #a9d3ff;
+      color: #101317;
+    }
+    #track button:nth-child(even) {
+      background: #d4c0fa;
+    }
+    #track button:last-child {
+      background: #ffc090;
+    }
+    #slider {
+      width: 100%;
+      accent-color: #aff1cc;
+      padding: 0;
+      margin: 0 0 18px;
+    }
+    .row {
+      margin: 8px 0;
+      flex-wrap: nowrap;
+    }
+    .row input:first-child {
+      width: 25%;
+    }
+    .row input:nth-child(2) {
+      flex: 1;
+      min-width: 0;
+    }
+    #error {
+      color: #ffc090;
+    }
+    label {
+      display: block;
+    }
+    input[type="file"] {
+      width: 100%;
+      margin-top: 6px;
+    }
+    footer {
+      margin: 26px 0;
+      color: #aaa;
+    }
+  </style>
+  <header><a href="./">← Studio</a>
+    SYZZLING / STUDIO
+    <a href="https://www.youtube.com/channel/UCEUDosKMsRLTXAOWBUviyGg"
+      >Watch performances ↗</a
+    >
+  </header>
+  <h1>Direct the ending.</h1>
+  <p>
+    Sketch a silent performance timeline. The last cue triggers the final pose
+    in your CHIMERA show.
+  </p>
+  <article>
+    <nav>
+      <button id="play">▶ Preview</button><output id="clock"></output
+      ><label
+        >Seconds
+        <input id="duration" type="number" value="30" style="width: 95px"
+      /></label>
+    </nav>
+    <div id="track"></div>
+    <input
+      id="slider"
+      aria-label="Preview time"
+      type="range"
+      step=".01"
+      value="0"
+    />
+    <nav>
+      <b id="active"></b
+      ><select aria-label="Final pose" id="pose">
+        <option value="closeup">Close-up</option>
+        <option value="hip-waist">Hand on hip</option>
+      </select>
+    </nav>
+  </article>
+  <nav>
+    <small>SECONDS / SECTION</small><button id="add">+ Insert cue</button>
+  </nav>
+  <div id="rows"></div>
+  <p role="alert" id="error"></p>
+  <article>
+    <label
+      >Load a Director plan or existing show.json locally<input
+        type="file"
+        id="file"
+        accept=".json"
+    /></label>
+    <button id="existing" hidden>Replace timeline with show cues</button>
+    <p id="status">
+      Demo plan loaded. Import a show to preserve its audio and voice
+      references.
+    </p>
+    <nav>
+      <button id="save">Save plan</button
+      ><button class="primary" id="export">Export cue patch</button>
+    </nav>
+  </article>
+  <footer>
+    Syzzling · Built for Jameson Hodge’s
+    <a href="https://github.com/jamesondh/chimera-vocal-synth">CHIMERA</a>
+  </footer>
+  <script type="module" src="studio.mjs"></script>
+</html>
